@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: flashapps-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/db.sqlite3:/app/db.sqlite3
+      - ./backend/media:/app/media
+    restart: unless-stopped
+    environment:
+      - DJANGO_SETTINGS_MODULE=flashapps_backend.settings.dev
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: flashapps-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
